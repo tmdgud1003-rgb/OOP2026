@@ -390,7 +390,7 @@ public class homework {
 ```
 <img width="1533" height="794" alt="계산기" src="https://github.com/user-attachments/assets/a403f414-51ac-4113-99a6-f6b14a782850" />
 
-###Homework
+### Homework 2048game
 ```java
 import java.util.ArrayList;
 import java.util.Random;
