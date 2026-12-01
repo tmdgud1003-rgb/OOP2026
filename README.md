@@ -1,4 +1,4 @@
-
+<img width="840" height="597" alt="image" src="https://github.com/user-attachments/assets/53200b45-e347-4439-a1e4-f7a6f9630edb" />
 # OOP2026
 ### Homework1
 ```java
@@ -389,6 +389,115 @@ public class homework {
 }
 ```
 <img width="1533" height="794" alt="계산기" src="https://github.com/user-attachments/assets/a403f414-51ac-4113-99a6-f6b14a782850" />
+### Homework 14
+```java
+class Numbers {
+    int num[];
+
+    Numbers(int num[]) {
+        this.num = num;
+    }
+
+    double getTotal() {
+        double sum = 0;
+        for (int i = 0; i < num.length; i++) {
+            sum += num[i];
+        }
+        return sum;
+    }
+
+    double getArithmaticMean() {
+        return getTotal() / num.length;
+    }
+
+    double getHarmonicMean() {
+        double sumOfReciprocals = 0;
+        for (int i = 0; i < num.length; i++) {
+            if (num[i] == 0) continue; 
+            sumOfReciprocals += 1.0 / num[i];
+        }
+        return num.length / sumOfReciprocals;
+    }
+
+    double getGeometricMean() {
+        double logSum = 0;
+        for (int i = 0; i < num.length; i++) {
+            if (num[i] <= 0) continue;
+            logSum += Math.log(num[i]);
+        }
+        return Math.exp(logSum / num.length);
+    }
+    void sorting() {
+        for (int i = 0; i < num.length - 1; i++) {
+            for (int j = 0; j < num.length - 1 - i; j++) {
+                if (num[j] > num[j + 1]) {
+                    int temp = num[j];
+                    num[j] = num[j + 1];
+                    num[j + 1] = temp;
+                }
+            }
+        }
+    }
+    int getMedian() {
+        sorting();
+        int mid = num.length / 2;
+        if (num.length % 2 == 1) {
+            return num[mid];
+        } else {
+            return (num[mid - 1] + num[mid]) / 2; 
+        }
+    }
+    void drawHistogram(int start, int end, int binCount, int scale) {
+        int step = (end - start) / binCount; 
+        int[] counts = new int[binCount];    
+
+        for (int i = 0; i < num.length; i++) {
+            if (num[i] >= start && num[i] < end) {
+                int index = (num[i] - start) / step;
+                counts[index]++;
+            }
+        }
+
+        for (int i = 0; i < binCount; i++) {
+            int rangeStart = start + (i * step);
+            int rangeEnd = rangeStart + step - 1;
+            System.out.printf("%2d~%2d\t", rangeStart, rangeEnd);
+
+            int barLength = counts[i] / scale; // scale(눈금 단위)만큼 나누어 # 개수 결정
+            for (int j = 0; j < barLength; j++) {
+                System.out.print("#");
+            }
+            System.out.println();
+        }
+    }
+    void display() {
+        System.out.printf("%3d :", num.length);
+        for (int i = 0; i < num.length; i++) {
+            System.out.printf("%3d ", num[i]);
+        }
+        System.out.println();
+    }
+}
+
+public class NumbersTest {
+    public static void main(String[] args) {
+        int size = 100;
+        int data[] = new int[size];
+        for (int i = 0; i < size; i++) {
+            data[i] = (int) (Math.random() * 100);
+        }
+
+        Numbers obj = new Numbers(data);
+        obj.display();
+        System.out.printf("Arithmetic Mean : %5.2f\n", obj.getArithmaticMean());
+        System.out.printf("Geometric Mean  : %5.2f\n", obj.getGeometricMean());
+        System.out.printf("Harmonic Mean   : %5.2f\n", obj.getHarmonicMean());
+        System.out.printf("Median          : %d\n", obj.getMedian());
+        obj.drawHistogram(0, 100, 10, 1); 
+    }
+}
+```
+<img width="840" height="597" alt="image" src="https://github.com/user-attachments/assets/ff7a0f61-4bf1-4c5f-bb07-233eaf3428b0" />
 
 ### Homework 2048game
 ```java
