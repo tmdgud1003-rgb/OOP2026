@@ -1,4 +1,3 @@
-<img width="840" height="597" alt="image" src="https://github.com/user-attachments/assets/53200b45-e347-4439-a1e4-f7a6f9630edb" />
 # OOP2026
 ### Homework1
 ```java
@@ -498,7 +497,7 @@ public class NumbersTest {
 }
 ```
 <img width="840" height="597" alt="image" src="https://github.com/user-attachments/assets/ff7a0f61-4bf1-4c5f-bb07-233eaf3428b0" />
-
+<img width="840" height="597" alt="image" src="https://github.com/user-attachments/assets/53200b45-e347-4439-a1e4-f7a6f9630edb" />
 ### Homework 2048game
 ```java
 import java.util.ArrayList;
