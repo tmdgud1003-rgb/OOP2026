@@ -388,7 +388,186 @@ public class homework {
     }
 }
 ```
-
 <img width="1533" height="794" alt="계산기" src="https://github.com/user-attachments/assets/a403f414-51ac-4113-99a6-f6b14a782850" />
+
+###Homework
+```java
+import java.util.ArrayList;
+import java.util.Random;
+import java.util.Scanner;
+
+public class test2048 {
+
+    private static final int SIZE = 4;
+    private int[][] board;
+    private int score;
+    private Random random;
+
+    public test2048() {
+        board = new int[SIZE][SIZE];
+        score = 0;
+        random = new Random();
+        addRandomTile(); 
+        addRandomTile();
+    }
+
+    private void addRandomTile() {
+        ArrayList<int[]> emptyCells = new ArrayList<>();
+
+        for (int r = 0; r < SIZE; r++) {
+            for (int c = 0; c < SIZE; c++) {
+                if (board[r][c] == 0) {
+                    emptyCells.add(new int[]{r, c});
+                }
+            }
+        }
+        if (emptyCells.isEmpty()) return;
+
+        int[] pos = emptyCells.get(random.nextInt(emptyCells.size()));
+        board[pos[0]][pos[1]] = (random.nextInt(10) == 0) ? 4 : 2;
+    }
+
+    private int[] slideAndMerge(int[] row) {
+        ArrayList<Integer> list = new ArrayList<>();
+        
+        for (int num : row) {
+            if (num != 0) list.add(num);
+        }
+
+        for (int i = 0; i < list.size() - 1; i++) {
+            if (list.get(i).equals(list.get(i + 1))) {
+                int mergedValue = list.get(i) * 2;
+                list.set(i, mergedValue); 
+                list.remove(i + 1); 
+                score += mergedValue;
+            }
+        }
+
+        int[] newRow = new int[SIZE];
+        for (int i = 0; i < list.size(); i++) {
+            newRow[i] = list.get(i);
+        }
+        return newRow;
+    }
+
+    public boolean move(char direction) {
+        int[][] oldBoard = copyBoard();
+
+        if (direction == 'a' || direction == 'A') {
+            for (int r = 0; r < SIZE; r++) {
+                board[r] = slideAndMerge(board[r]);
+            }
+        } else if (direction == 'd' || direction == 'D') {
+            rotateBoard();
+            rotateBoard(); 
+            for (int r = 0; r < SIZE; r++) board[r] = slideAndMerge(board[r]);
+            rotateBoard();
+            rotateBoard();
+        } else if (direction == 'w' || direction == 'W') {
+            rotateBoard();
+            rotateBoard();
+            rotateBoard(); 
+            for (int r = 0; r < SIZE; r++) board[r] = slideAndMerge(board[r]);
+            rotateBoard();
+        } else if (direction == 's' || direction == 'S') {
+            rotateBoard(); 
+            for (int r = 0; r < SIZE; r++) board[r] = slideAndMerge(board[r]);
+            rotateBoard();
+            rotateBoard();
+            rotateBoard();
+        } else {
+            return false;
+        }
+
+        if (!isSameBoard(oldBoard, board)) {
+            addRandomTile();
+            return true;
+        }
+        return false;
+    }
+
+    private void rotateBoard() {
+        int[][] rotated = new int[SIZE][SIZE];
+        for (int r = 0; r < SIZE; r++) {
+            for (int c = 0; c < SIZE; c++) {
+                rotated[c][SIZE - 1 - r] = board[r][c];
+            }
+        }
+        board = rotated;
+    }
+    private int[][] copyBoard() {
+        int[][] copy = new int[SIZE][SIZE];
+        for (int r = 0; r < SIZE; r++) {
+            for (int c = 0; c < SIZE; c++) {
+                copy[r][c] = board[r][c];
+            }
+        }
+        return copy;
+    }
+    private boolean isSameBoard(int[][] b1, int[][] b2) {
+        for (int r = 0; r < SIZE; r++) {
+            for (int c = 0; c < SIZE; c++) {
+                if (b1[r][c] != b2[r][c]) return false;
+            }
+        }
+        return true;
+    }
+    public boolean isGameOver() {
+        for (int r = 0; r < SIZE; r++) {
+            for (int c = 0; c < SIZE; c++) {
+                if (board[r][c] == 0) return false; 
+                if (c < SIZE - 1 && board[r][c] == board[r][c + 1]) return false; 
+                if (r < SIZE - 1 && board[r][c] == board[r + 1][c]) return false; 
+            }
+        }
+        return true;
+    }
+
+    public void printBoard() {
+        System.out.println("\n========================= SCORE: " + score);
+        for (int r = 0; r < SIZE; r++) {
+            for (int c = 0; c < SIZE; c++) {
+                if (board[r][c] == 0) {
+                    System.out.printf("%6s", ".");
+                } else {
+                    System.out.printf("%6d", board[r][c]);
+                }
+            }
+            System.out.println("\n");
+        }
+        System.out.println("이동: W(위), A(왼쪽), S(아래), D(오른쪽) / 종료: Q");
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        test2048 game = new test2048();
+
+        while (true) {
+            game.printBoard();
+
+            if (game.isGameOver()) {
+                System.out.println("게임 오버! 최종 점수: " + game.score);
+                break;
+            }
+
+            System.out.print("방향 입력 > ");
+            String input = scanner.next();
+            char key = input.charAt(0);
+
+            if (key == 'q' || key == 'Q') {
+                System.out.println("게임을 종료합니다.");
+                break;
+            }
+
+            game.move(key);
+        }
+        scanner.close();
+    }
+}
+```
+
+<img width="1539" height="822" alt="image" src="https://github.com/user-attachments/assets/23f643ed-b178-455b-8cbc-4abdb86635e3" />
+
+
 
 
