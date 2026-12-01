@@ -388,7 +388,9 @@ public class homework {
 }
 ```
 <img width="1533" height="794" alt="계산기" src="https://github.com/user-attachments/assets/a403f414-51ac-4113-99a6-f6b14a782850" />
+
 ### Homework 14
+
 ```java
 class Numbers {
     int num[];
@@ -462,7 +464,7 @@ class Numbers {
             int rangeEnd = rangeStart + step - 1;
             System.out.printf("%2d~%2d\t", rangeStart, rangeEnd);
 
-            int barLength = counts[i] / scale; // scale(눈금 단위)만큼 나누어 # 개수 결정
+            int barLength = counts[i] / scale;
             for (int j = 0; j < barLength; j++) {
                 System.out.print("#");
             }
@@ -477,7 +479,9 @@ class Numbers {
         System.out.println();
     }
 }
+```
 
+```java
 public class NumbersTest {
     public static void main(String[] args) {
         int size = 100;
@@ -495,10 +499,13 @@ public class NumbersTest {
         obj.drawHistogram(0, 100, 10, 1); 
     }
 }
+
 ```
-<img width="840" height="597" alt="image" src="https://github.com/user-attachments/assets/ff7a0f61-4bf1-4c5f-bb07-233eaf3428b0" />
-<img width="840" height="597" alt="image" src="https://github.com/user-attachments/assets/53200b45-e347-4439-a1e4-f7a6f9630edb" />
+<img width="840" height="597" alt="image" src="https://github.com/user-attachments/assets/b2636326-3ddf-4e81-af2e-ca35593dcdde" />
+
+
 ### Homework 2048game
+
 ```java
 import java.util.ArrayList;
 import java.util.Random;
